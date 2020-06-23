@@ -12,6 +12,7 @@ class Order < ApplicationRecord
   belongs_to :user, :foreign_key => 'buyer_id'
   belongs_to :organization, :foreign_key => 'buyer_org_id'
   belongs_to :organization, :foreign_key => 'seller_org_id'
+  has_many :order_items, -> { order(position: :asc) }
 end
 ```
 
@@ -25,15 +26,6 @@ expected_date:date
 quantity:integer
 created_by:integer
 updated_by:integer
-```
-
-```
-class OrderItem < ApplicationRecord
-  belongs_to :order
-  belongs_to :product
-  belongs_to :user, :foreign_key => 'created_by'
-  belongs_to :user, :foreign_key => 'updated_by'
-end
 ```
 
 1. Dealer starts new order
