@@ -9,9 +9,6 @@ seller_org_id:integer
 
 ```
 class Order < ApplicationRecord
-  belongs_to :user, :foreign_key => 'buyer_id'
-  belongs_to :organization, :foreign_key => 'buyer_org_id'
-  belongs_to :organization, :foreign_key => 'seller_org_id'
   has_many :order_items, -> { order(position: :asc) }
 end
 ```
