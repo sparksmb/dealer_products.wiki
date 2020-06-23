@@ -1,3 +1,41 @@
+## Order and OrderItem
+
+**Order**
+```
+buyer_id:integer
+buyer_org_id:integer
+seller_org_id:integer
+```
+
+```
+class Order < ApplicationRecord
+  belongs_to :user, :foreign_key => 'buyer_id'
+  belongs_to :organization, :foreign_key => 'buyer_org_id'
+  belongs_to :organization, :foreign_key => 'seller_org_id'
+end
+```
+
+**OrderItem**
+```
+order:references:index
+product:references:index
+position:integer
+requested_date:date
+expected_date:date
+quantity:integer
+created_by:integer
+updated_by:integer
+```
+
+```
+class OrderItem < ApplicationRecord
+  belongs_to :order
+  belongs_to :product
+  belongs_to :user, :foreign_key => 'created_by'
+  belongs_to :user, :foreign_key => 'updated_by'
+end
+```
+
 1. Dealer starts new order
     ```ruby
     GET /orders/new
