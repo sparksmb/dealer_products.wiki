@@ -8,7 +8,7 @@
     o = Order.new(
       buyer: current_user,
       buyer_org_id: current_user.organization,
-      seller_org_id: seller_org_id
+      seller_org_id: oem_id
       delivery_address_id: address
     )
     o.save! 
