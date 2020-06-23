@@ -17,7 +17,7 @@
 1. View product details
 1. Add product to order
     ```ruby
-    AddProductToOrder.execute(product_id, order_id)
+    AddProductToOrder.execute(product_id, order_id, user)
     ```
 1. View order details
     ```ruby
