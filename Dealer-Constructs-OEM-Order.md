@@ -33,5 +33,13 @@
     item.update(requested_date: 15.days.from_now)
     ```
 1. Submit order
+    ```ruby
+    loc = o.seller.best_manufacturing_location(o)
+    o.seller.manufactorings << Manufacturing.create(sellable: o.product, location: loc)
+    ```
+1. OEM fulfills order
+    ```ruby
+    o.buyer.inventories << Iventory.create(sellable: o.product.sellable)
+    ```
 
  
